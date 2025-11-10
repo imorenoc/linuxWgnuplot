@@ -1,0 +1,1251 @@
+#+title: Taller
+
+* Día 1.
+
+** Motivación
+
+** Introducción a Linux
+
+- *1991*. Linus Torvalds, un estudiante finlandés, crea el kernel Linux como un proyecto personal.
+- *90's*. Crecimiento exponencial gracias a la filosofía del software libre de Richard Stallman y su proyecto GNU.
+- *2000s*. Adopción masiva en servidores y crecimiento en escritorio. Empresas como IBM, Oracle y Google adoptan Linux.
+- *Actualidad*. Dominio en servidores, supercomputadores, dispositivos embebidos, y crecimiento en escritorio y móviles (Android está basado en Linux).
+
+*** Distribuciones
+
+- Ubuntu
+- Fedora
+- Debian
+- openSUSE
+- Arch Linux
+- Gentoo
+- Manjaro
+
+
+[[https://distrosea.com/es/][DistroSea]]
+
+*** Gestor de paquetes
+
+- Debian: apt-get, apt
+- Read Hat/Fedora: dnf, yum
+- Arch: pacman
+
+*** Escritorios populares
+
+- *GNOME*: Moderno, minimalista, usado en Ubuntu, Fedora, Debian
+- *KDE Plasma*: Altamente personalizable, rico en características
+- *XFCE*: Ligero y estable, ideal para hardware antiguo
+- *i3*: Gestor de ventanas minimalista, ligero y altamente personalizable que se controla principalmente con el teclado
+
+
+** Instalación de Linux
+
+- Entorno virtuas
+- USB live
+- Particionar disco
+- Windows Subsystem for Linux 2 (WSL2).
+
+
+*** Descargar software
+
+[[https://ubuntu.com/download/desktop][Ubuntu]]
+[[https://www.fedoraproject.org/es/workstation/download][Fedora]]
+[[https://fedoraproject.org/kde/download][Fedora KDE]]
+[[https://archlinux.org/download/][Archlinux]]
+
+
+*** Entornos virtuales
+
+
+- [[https://www.virtualbox.org/][VirtualBox]]
+- [[https://www.vmware.com/][VMware]]
+
+*** USB live
+
+**** Etcher
+
+
+Usando la aplicación [[https://etcher.balena.io/][baleanEtcher]]
+
+
+**** Terminal 
+
+Encuentre el nombre de su unidad a utilizar con el comando =lsblk=
+
+#+BEGIN_SRC sh 
+lsblk | grep sd
+#+END_SRC
+
+#+RESULTS:
+| sda    |   8:0 |    0 | 931.5G |    0 | disk |               |           |
+| `-sda1 |   8:1 |    0 | 931.5G |    0 | part | /media/moreno |           |
+| sdb    |  8:16 |    0 | 119.2G |    0 | disk |               |           |
+|        | -sdb1 | 8:17 | 0      | 512M | 0    | part          | /boot/efi |
+|        | -sdb2 | 8:18 | 0      |   4G | 0    | part          | [SWAP]    |
+| `-sdb3 |  8:19 |    0 | 114.7G |    0 | part | /             |           |
+
+
+Generar una USB live, en nuestro será sobre  =/dev/sdc=.
+
+#+BEGIN_SRC sh
+# sudo dd bs=4M if=/path/to/archlinux.iso of=/dev/sdx status=progress oflag=sync
+#+END_SRC
+
+
+El comando =dd= (data duplicator) es un comando que permite copiar y convertir archivos a nivel de bloque.
+
+- *if=archivo.iso*: Archivo de entrada (Input File)
+- *of=/dev/sdb*: Dispositivo de salida (Output File)
+- *bs=4M*: Block Size = 4 Megabytes (acelera el proceso)
+- *status=progress*: Muestra el progreso (versiones recientes de dd)
+- *oflag=sync*: Sincroniza escrituras para mayor seguridad
+- *conv=fsync*: Sincroniza al finalizar
+
+*** Particionar disco
+
+
+** Paticiones
+
+Particiones. Arranque: Bios Legacy con =dos=, y  UEFI con =gpt=.
+
++ /boot   >> aranque del sistema (1G)
++ /       >> root (100G)
++ /home   >> disco local (el resto)
++ /swap   >> memoria virtual (4G)
+
+
+
+** Shell script
+
+El shell es un programa que toma los comandos que tú escribes con el teclado y se los entrega al sistema operativo (Linux) para que los ejecute. Es la forma más directa y poderosa de comunicarte con la máquina, por debajo de los iconos y las ventanas.
+
+*** Comandos fundamentales
+
+- pwd
+- cd ~; cd /path; cd ..
+- ls; ls -a
+- cp
+- mv
+- rm ; rm -rf
+- mkdir
+- touch
+
+Para revisar contenido de archivos
+
+- cat
+- less
+- more
+- head
+- tail
+
+Busqueda y filtrado
+
+- find /ruta -name "*.txt"
+- grep "texto" file
+- which comando
+- whereis comando
+
+Procesos
+
+- ps
+- top
+- kill
+
+Redes
+
+- ip addr show
+- ping google.com
+- wget
+- ssh
+- scp
+- rsync
+
+
+*** Archivo de configuración
+
+El archivo =.bashrc= o =.zshrc= es un script de configuración que se ejecuta cada vez que se inicia una nueva sesión de la terminal Bash. Se encuentra en el directorio home.
+
+- .bashrc
+- .zshrc
+- .profile
+
+Actualización del archivo de configuración
+
+#+begin_src shell
+source ~/.bashrc
+alias reload='source ~/.bashrc'   
+#+end_src
+
+
+*** PATH
+
+El =PATH= es una variable de entorno que contiene una lista de directorios donde el sistema busca los ejecutables cuando escribes un comando.
+
+#+begin_src shell
+  echo $PATH
+#+end_src
+
+#+begin_src shell :exports both 
+export PATH=$PATH:/home/isaias/Documents/script  
+#+end_src
+
+
+** Gnuplot
+
+
+[[http://www.gnuplot.info/][Gnuplot]] es un programa de línea de comandos que te permite realizar gráficas de una calidad impecable, las cuales tienen la calidad necesaria para ser publicadas en cualquier tipo de revista. Aunque Gnuplot pudiera parecer un programa complicado al inicio, es todo lo contrario, un programa muy amigable con la configuración correcta.
+
+En general Gnuplot te permite graficar un conjunto de datos 
+
+*** Instalación
+
+Para instalar Gnuplot desde la linea de comandos:
+
+#+begin_src sh :exports both
+## Debbian/Ubuntu
+sudo apt-get install gnuplot
+#+end_src
+
+#+begin_src sh :exports both
+## Archlinux
+sudo pacman -S gnuplot  
+#+end_src
+
+Para macOS puede instalar [[https://brew.sh/][Homebrew]] (necesita Xcode), en Windows puede ser una alternativa Windows Subsystem for Linux 2 (WSL2).
+
+
+
+*** Ejecución
+
+#+begin_src sh :none :exports both
+archlinux➜   ᐅ  gnuplot
+
+        G N U P L O T
+        Version 6.0 patchlevel 1    last modified 2024-05-13 
+
+        Copyright (C) 1986-1993, 1998, 2004, 2007-2024
+        Thomas Williams, Colin Kelley and many others
+
+        gnuplot home:     http://www.gnuplot.info
+        faq, bugs, etc:   type "help FAQ"
+        immediate help:   type "help"  (plot window: hit 'h')
+
+        Terminal type is now qt
+gnuplot> 
+#+end_src
+
+
+Para graficar el archivo en gnuplot únicamente escribimos, previamente hay que ejecutar =gnuplot=, el siguiente comando: 
+
+#+begin_src gnuplot :file "./fig/primera.png" :results file graphics :exports both
+  reset
+  file="./data/junio.dat"
+  plot file using 2:1 with lines
+#+end_src
+
+#+RESULTS:
+[[file:./fig/primera.png]]
+
+** Titulos y etiquetas 
+
+Habiamos graficado la columna dos (acimut) Vs la uno (cenit), no es común gráficar el cenit sino su ángulo complementario, $\alpha$ por lo que es necesario hacer una operación sobre la columna dos (90-cenit) lo cual es posible hacer en gnuplot. Adicionalmente también es posible agregar etiquetas a los ejes, así como un titulo.
+
+#+begin_src gnuplot :file "./fig/primera2.png" :results file graphics :exports both :session primera 
+  reset
+  set xlabel 'gamma'
+  set ylabel 'alpha'
+  set yrange [0, 90]
+  set grid
+  file="./data/junio.dat"
+  plot file using 2:(90-$1) with lines title "Junio"
+#+end_src
+
+#+RESULTS:
+[[file:./fig/primera2.png]]
+
+#+begin_src gnuplot :results none :exports both  :tangle ./gp/junio.gp
+  reset
+  set xlabel '$\gamma$'
+  set ylabel '$\alpha$'
+  set yrange [0:90]
+  set grid
+  file="junio.dat"
+  plot file using 2:(90-$1) with lines title "Junio"
+#+end_src
+
+
+
+
+** LaTeX
+
+También es necesario tener instalado LaTeX
+#+begin_src sh :exports both
+  ## Archlinux
+  sudo pacman -S texlive
+#+end_src
+
+
+En lugar de exportar la gráfica a un archivo png es posible exportarlo a un archivo LaTeX. A continuación vamos a gráficar 
+
+#+begin_src gnuplot :results none :exports both
+  load 'junio.gp'
+  set terminal epsl col sol lw 2
+  set output 'junio.tex'
+  replot
+#+end_src
+
+Ahora tenemos un archivo /tex/ con la gráfica. Esta información ya es posible agregar a un documento de LaTeX, para que nosotros puedamos visualizarla vamos a escribir un prqueño texto de latex que nos permita obtener nuestra gráfica en un pdf.
+
+#+begin_src latex :results none :tangle ./gp/fig.tex :exports both
+  \documentclass{article}
+
+  \usepackage{color}
+  \usepackage{xcolor}
+  \usepackage{amsmath}
+  \usepackage{amssymb}
+  \usepackage{graphicx}
+
+  \usepackage[activeacute, spanish]{babel}
+  \usepackage[utf8x]{inputenc}
+  \usepackage[T1]{fontenc}
+
+  \pagestyle{empty}
+
+  \begin{document}
+  \input{junio.tex}
+  \end{document}  
+#+end_src
+
+
+#+begin_src shell
+pdfcrop --margins "10 10 10 0" "$name".pdf  
+#+end_src
+
+
+** Script gp2pdf
+
+#+begin_src shell :tangle gp2pdf.sh :results none :exports both
+  #!/bin/bash
+#--------------------------------------------------------------------
+# SCRIPT: 	GP2PDF.SH
+# AUTHOR: 	ISAIAS MORENO
+# DATE: 	28-Mar-2013
+# REV:		2.0
+# 
+# PLATFORM: Linux
+## 
+#--------------------------------------------------------------------
+name=`basename $1`
+name=${name%.gp}
+
+# Ejecuta comandos en Gnuplot
+echo "load '${name}.gp'
+set terminal epsl col sol lw 2
+set output '${name}.tex'
+rep" | gnuplot
+
+# Genera el archivo fig.tex
+echo '\documentclass{article}' > fig.tex
+echo '\usepackage[activeacute, spanish]{babel}' >> fig.tex
+echo '\usepackage[utf8x]{inputenc}' >> fig.tex
+echo '\usepackage[T1]{fontenc}' >> fig.tex
+echo '\usepackage{graphicx}' >> fig.tex
+echo '\usepackage{color}' >> fig.tex
+echo '\usepackage{amsmath}' >> fig.tex
+echo '\usepackage{amssymb}' >> fig.tex
+echo '\usepackage{xcolor}' >> fig.tex
+echo '' >> fig.tex
+echo '\definecolor{mWhite}{rgb}{1.0, 1.0, 1.0}' >> fig.tex
+echo '\newcommand\white[1]{\textcolor{mWhite}{#1}}' >> fig.tex
+echo '\renewcommand{\v}[1]{{\boldsymbol #1}}'  >> fig.tex
+echo '\spanishdecimal{.}' >> fig.tex
+echo '\newcommand{\PROM}[1]{\left\langle #1\right\rangle}' >> fig.tex
+echo '\pagestyle{empty}' >> fig.tex
+echo '' >> fig.tex
+echo '\begin{document}' >> fig.tex
+echo '\input{'$name'.tex}' >> fig.tex
+echo '' >> fig.tex
+echo '\end{document}' >> fig.tex
+
+## Latex to Pdf
+latex fig
+dvips -E fig.dvi -o fig.eps
+epstopdf fig.eps -o "$name".pdf
+rm "$name".eps
+
+## Recorte del pdf
+pdfcrop --margins "10 10 10 0" "$name".pdf
+mv "$name"-crop.pdf "$name".pdf
+
+rm "$name".tex
+rm fig.aux fig.dvi fig.tex fig.log
+rm fig.pdf fig.eps
+##okular "$name".pdf &
+#######################################################################
+#+end_src
+
+Agregar permiso de ejecucuón al archivo =gp2pdf.sh=
+
+#+begin_src shell :exports both
+  chmod +x gp2pdf.sh
+#+end_src
+
+Usar el archivo =gp2pdf.sh=
+
+#+begin_src shell :results none :exports both
+  #./gp2pdf.sh junio.gp
+#+end_src
+
+** Agregar el script gp2pdf al $PATH
+
+Un script del shell puede agregarse a la variable =$PATH=, al colocar la sigiente linea de texto en el archivo =.bashrc=, =.zshrc= o =.profile= (macOS).
+
+#+begin_src shell :exports both 
+export PATH=$PATH:/home/isaias/Documents/script  
+#+end_src
+
+Ahora podemos hacer uso del script =gp2pdf= desde cualquier carpeta.
+
+
+* Día 2. Comandos básicos de Gnuplot
+
+** Etiquetas esenciales
+
+#+begin_src gnuplot :file "./fig/title.png" :results file graphics :exports both
+  reset
+  set title 'Función sin(x)'
+  set xlabel 'Eje X'
+  set ylabel 'Eje y'
+  set grid
+
+  f(x) = sin(x)
+
+  plot [0:2*pi] f(x)
+#+end_src
+
+#+RESULTS:
+[[file:./fig/title.png]]
+** Etiquetas en los ejes (xtics/ytics)
+
+#+begin_src gnuplot :file "./fig/xtics.png" :results file graphics :exports both
+  reset
+  set title 'Función sin(x)'
+  set xlabel 'Eje X'
+  set ylabel 'Eje y'
+
+  f(x) = sin(x)
+  set xtics ("pi/2" pi/2, "pi" pi, "3pi/2" 3*pi/2, "2pi" 2*pi)
+  set ytics 0.4
+  set grid
+
+  plot [0:2*pi] f(x)
+#+end_src
+
+#+RESULTS:
+[[file:./fig/xtics.png]]
+
+Es posible remover las etiquetas de los ejes utilizando =unset xtics= o =unset ytics=.
+
+
+** Estilos
+
+
+*** Test
+
+#+begin_src gnuplot :file "./fig/test.png" :results file graphics :exports both
+  test
+#+end_src
+
+#+RESULTS:
+[[file:./fig/test.png]]
+
+
+*** Obtención de datos a partir de una función
+
+#+begin_src gnuplot
+  set table './data/funciones.dat'
+
+  f(x) = sin(x)
+  g(x) = cos(x)
+
+  plot [0:2*pi] f(x) , g(x)
+  
+  unset table
+#+end_src
+
+#+RESULTS:
+
+*** Lineas y puntos
+
+#+begin_src gnuplot :file "./fig/estilos.png" :results file graphics :exports both
+  reset
+  set key left bottom
+
+  set xlabel 'Eje X'
+  set ylabel 'Eje y'
+
+  file='./data/funciones.dat'
+
+  plot file index 0 using 1:2 with points title "sin(x)",\
+       file index 1 using 1:2 with linespoints title "cos(x)"
+#+end_src
+
+#+RESULTS:
+[[file:./fig/estilos.png]]
+
+*** pointtype, pointsize, linewidth
+
+#+begin_src gnuplot :file "./fig/estilos2.png" :results file graphics :exports both
+  reset
+  set key left bottom
+
+  set xlabel 'Eje X'
+  set ylabel 'Eje y'
+
+  file='./data/funciones.dat'
+
+  plot file index 0 using 1:2 with points pointtype 6 title "sin(x)",\
+       file index 0 using 1:($2+0.1)  with lines linewidth 4 title "sin(x) + pi",\
+       file index 1 using 1:2 with points pointtype 4 pointsize 0.1 title "cos(x)"
+#+end_src
+
+#+RESULTS:
+[[file:./fig/estilos2.png]]
+
+*** range
+
+#+begin_src gnuplot :file "./fig/estilos3.png" :results file graphics :exports both
+  reset
+  #set key left bottom
+
+  set xlabel 'y'
+  set ylabel 'f(x)'
+  set xrange [1:2]
+  set yrange [0.6:1.3]
+
+  file='./data/funciones.dat'
+  
+  plot file index 0 using 1:2 with linespoints title "sin(x)"
+#+end_src
+
+#+RESULTS:
+[[file:./fig/estilos3.png]]
+
+
+
+*** dashtype
+
+Es posible definir tu propio patrón usando una cadena con los siguientes caracteres:
+
+- "-":segmento sólido
+- ".":punto
+- "_":espacio en blanco
+
+#+begin_src gnuplot :file "./fig/estilos4.png" :results file graphics :exports both
+  reset
+  set key left bottom
+
+  set xlabel 'Eje X'
+  set ylabel 'Eje y'
+
+  file='./data/funciones.dat'
+
+  plot file index 0 using 1:2 with lines dashtype 2  title "sin(x)",\
+       file index 1 using 1:2 with lines dashtype "-.._"  title "cos(x)"      
+#+end_src
+
+#+RESULTS:
+[[file:./fig/estilos4.png]]
+
+
+*** Formato
+
+
+#+begin_src gnuplot :file "./fig/estilos4.png" :results file graphics :exports both
+  reset
+  set key left bottom
+
+  set format y "%.1f"
+  set format x "%.1f"
+
+  set xlabel 'x'
+  set ylabel 'f(x)'
+
+  file='./data/funciones.dat'
+
+  plot file index 0 using 1:2 with lines title "sin(x)",\
+       file index 1 using 1:2 with lines title "cos(x)"      
+#+end_src
+
+#+RESULTS:
+[[file:./fig/estilos4.png]]
+
+Ver [[https://gnuplot.sourceforge.net/docs_4.2/node184.html][Format specifiers]]
+
+*** Más estilos
+
+- =set datafile separator ','=, archivo separado por comas
+- =set size square=, gráfica cuadrada
+- =set size ratio 1.5=, relación de tamaño de los ejes.
+- =unset key=, elimina las etiquetas de titulos
+- =set key=
+  - set key left top, mover el titulo a la izquierda (left, right, center) y hacia arriba (top, bottom, center).
+    - set key out horiz, mover las etiquetas fuera de la caja en horizontal (horiz, vert)
+- =unset border=, borra los ejes coordenados
+- =set zeroaxis=, coloca los ejes coordenados
+- =unset colorbox=, borra la caja de colores
+
+
+No es necesario escribir todo el comando, es posible usar contracciones 
+
+#+begin_src gnuplot :results none
+  plot file u 1:2 w l t ""
+#+end_src
+
+
+- u, using
+- w, with
+- l, lines
+- p, points
+- pt, point type
+- ps, point size
+- lw, line width
+
+
+** Mover ejes al origen
+
+#+begin_src gnuplot :file "./fig/origen.png" :results file graphics :exports both
+    # Establecer los ejes en el origen
+  reset
+  set zeroaxis lt 1 lc 8 lw 2
+  set xzeroaxis lt 1 lc 8 lw 2
+  set xtics axis
+  set ytics axis
+  unset border
+
+  # Posicionar las etiquetas de los ejes en el origen
+  set label 'x' at 4.5, -0.5 
+  set label 'y' at 0.5, 4.5 rotate by 0 #
+
+  #set xtics offset 0.5,0
+  #set ytics offset 0.0,0.5
+
+
+  # Rango de visualización (ajusta según necesites)
+  set xrange [-5:5]
+  set yrange [-5:5]
+
+  # Dibujar una cuadrícula opcional
+  set grid
+
+  # Dibujar algo como ejemplo (puedes eliminarlo)
+  plot sin(x) with lines title 'sin(x)'  
+#+end_src
+
+#+RESULTS:
+[[file:./fig/origen.png]]
+
+
+#+begin_src gnuplot :file "./fig/origen2.png" :results file graphics :exports both
+    # Establecer los ejes en el origen
+  reset
+  set zeroaxis lt 1 lc 8 lw 2
+  set xzeroaxis lt 1 lc 8 lw 2
+  set xtics axis
+  set ytics axis
+  unset border
+
+  # Posicionar las etiquetas de los ejes en el origen
+  set label 'x' at 4.7, -0.25 
+  set label 'y' at 0.3, 1.3 rotate by 0 #
+
+  set xtics ("pi/2" pi/2, "pi" pi, "3pi/2" 3*pi/2, "2pi" 2*pi)
+  set ytics ("-pi/4" -pi/4, "pi/4" pi/4, "pi/2" pi/2)
+
+  # Rango de visualización (ajusta según necesites)
+  set xrange [-1:7]
+  set yrange [-1:1.6]
+
+  # Dibujar una cuadrícula opcional
+  set grid
+
+  # Dibujar algo como ejemplo (puedes eliminarlo)
+  plot sin(x) with lines title 'sin(x)'  
+#+end_src
+
+#+RESULTS:
+[[file:./fig/origen2.png]]
+
+
+
+#+begin_src gnuplot :results none :tangle ./gp/origen.gp
+    # Establecer los ejes en el origen
+  reset
+  set zeroaxis lt 1 lc 8 lw 2
+  set xzeroaxis lt 1 lc 8 lw 2
+  set xtics axis
+  set ytics axis
+  unset border
+
+  # Posicionar las etiquetas de los ejes en el origen
+  set label 'x' at 6.8, -0.25 
+  set label 'y' at 0.3, 1.5 rotate by 0 #
+
+  set xtics ('$\dfrac{\pi}{2}$'pi/2, '$\pi$'pi, '$\dfrac{3\pi}{2}$' 3*pi/2, '$2\pi$'2*pi)
+  set ytics ('$-\dfrac{\pi}{4}$'-pi/4, '$\dfrac{\pi}{4}$'pi/4, '$\dfrac{\pi}{2}$'pi/2)
+
+  # Rango de visualización (ajusta según necesites)
+  set xrange [-1:7]
+  set yrange [-1:1.6]
+
+  # Dibujar una cuadrícula opcional
+  set grid
+
+  # Dibujar algo como ejemplo (puedes eliminarlo)
+  plot sin(x) with lines title 'sin(x)'
+  
+#+end_src
+
+
+[[file:./gp/origen.pdf]]
+
+
+
+* Día 3.
+
+** Trabajar con fechas
+
+#+begin_src gnuplot :file "./fig/fecha.png" :results file graphics :exports both
+  reset
+
+  set xdata time
+  set timefmt "%Y-%m-%d"
+  set format x "%b"
+
+  set title ""
+  set ylabel "sigma [cm]"
+  set xlabel ""
+
+  file="./data/fecha.dat"
+
+  plot file using 1:2 w lp ls 5 title 'x', '' using 1:4 w lp ls 6 title 'z'
+#+end_src
+
+#+RESULTS:
+[[file:./fig/fecha.png]]
+
+Intervalo de interés
+
+#+begin_src gnuplot :file "./fig/fecha2.png" :results file graphics :exports both
+  reset
+
+  set xdata time
+  set timefmt "%Y-%m-%d"
+  set format x "%d"
+
+  set title ""
+  set ylabel "sigma [cm]"
+  set xlabel "Días de marzo"
+
+  file="./data/fecha.dat"
+  set xrange ["2017-03-01":"2017-04-01"]
+
+  plot file using 1:2 w lp ls 5 title 'x', '' using 1:4 w lp ls 6 title 'z'
+#+end_src
+
+#+RESULTS:
+[[file:./fig/fecha2.png]]
+Para conocer los formatos completos de tiempo, revisar [[https://gnuplot.sourceforge.net/docs_4.2/node274.html][Timefmt]].
+
+** Paletas de Colores
+
+*** Paletas de grises
+
+#+begin_src shell :results output :exports both
+  less greys.pal
+#+end_src
+
+#+RESULTS:
+#+begin_example
+
+## line styles
+## lt -linetype
+## lc -linecolor
+
+set style line 1 lt 1 lc rgb '#252525' dt 2 # dark grey
+set style line 2 lt 1 lc rgb '#525252' #
+set style line 3 lt 1 lc rgb '#737373' # medium grey
+set style line 4 lt 1 lc rgb '#969696' # 
+set style line 5 lt 1 lc rgb '#BDBDBD' # light grey
+set style line 6 lt 1 lc rgb '#D9D9D9' # 
+set style line 7 lt 1 lc rgb '#F0F0F0' # 
+set style line 8 lt 1 lc rgb '#FFFFFF' # white  
+
+set style line 9 lt 1 dt 2 lc rgb '#252525' # dark grey
+set style line 10 lt 1 dt 3 lc rgb '#252525' # dark grey  
+set style line 11 lt 1 dt 4 lc rgb '#252525' # dark grey  
+set style line 12 lt 1 dt 5 lc rgb '#252525' # dark grey  
+set style line 13 lt 1 dt 6 lc rgb '#252525' # dark grey  
+#+end_example
+
+
+
+#+begin_src gnuplot :file "./fig/paletaGrises.png" :results file graphics :exports both
+  reset
+  set key left
+  load "./palettes/greys.pal"
+
+  file="./data/parabola.dat"
+
+  plot file using 1:2 with lines ls 1 lw 1 title "lt 1",\
+       file using ($1+0.0):2 with lines ls 2 lw 1 title "lt 2",\
+       file using ($1+1.0):2 with lines ls 3 lw 1 title "lt 3",\
+       file using ($1+2.0):2 with lines ls 4 lw 1 title "lt 4",\
+       file using ($1+3.0):2 with lines ls 5 lw 1 title "lt 5",\
+       file using ($1+4.0):2 with lines ls 6 lw 1 title "lt 6",\
+       file using ($1+5.0):2 with lines ls 7 lw 1 title "lt 7",\
+       file using ($1+6.0):2 with lines ls 8 lw 1 title "lt 8"
+
+  set output
+
+#+end_src
+
+#+RESULTS:
+[[file:./fig/paletaGrises.png]]
+
+
+
+** Paletas 
+
+[[https://github.com/Gnuplotting/gnuplot-palettes][Paletas de gnuplot]], se descargan y guardan en una carpeta para después leerlas. Por ejemplo =Documents/gnuplot/gnuplot-palettes=.
+
+#+begin_src shell :result none
+  set loadpath '/home/isaias/Documents/gnuplot/gnuplot-palettes'  
+#+end_src
+
+
+#+begin_src gnuplot :file "./fig/paletas.png" :results file graphics :exports both
+  reset
+  load 'paired.pal'
+  set key left bottom
+
+  set format y "%.1f"
+  set format x "%.1f"
+
+  set xlabel 'x'
+  set ylabel 'f(x)'
+
+  file='./data/funciones.dat'
+
+  plot file index 0 using 1:2 with lines ls 6 title "sin(x)",\
+       file index 1 using 1:2 with lines ls 7 title "cos(x)"      
+#+end_src
+
+#+RESULTS:
+[[file:./fig/paletas.png]]
+
+
+** Tipos de gráficas
+
+*** Scatterplot (Dispersión)
+
+#+begin_src gnuplot :file "./fig/plotSca.png" :results file graphics :exports both
+  reset
+
+  set xlabel 'x'
+  set ylabel 'f(x)'
+  set grid
+  file='./data/scatterplot.dat'
+
+  set format y "%.1tx10^{%+03T}"
+  plot file with points title ""
+
+#+end_src
+
+#+RESULTS:
+[[file:./fig/plotSca.png]]
+Podemos utilizar otro formato.
+
+#+begin_src gnuplot :file "./fig/plotSca2.png" :results file graphics :exports both
+  reset
+
+  set xlabel 'x'
+  set ylabel 'f(x) \times 10^{-4}'
+  set grid
+  file='./data/scatterplot.dat'
+
+  set format y "%.1t"
+  plot file with points title ""
+#+end_src
+
+#+RESULTS:
+[[file:./fig/plotSca2.png]]
+
+Gráficaremos varios archivos y realizaremos operaciones 
+
+
+#+begin_src gnuplot :file "./fig/plotSca3.png" :results file graphics :exports both
+reset
+load 'rdylbu.pal'
+set datafile separator ','
+
+# Pesos a dollar
+dolar  = 17.80        # dolar del año 2023
+factor = 0.8240892    # factor de conversión de dolar del 2023 al 2018
+p2d(x) = (factor * x/dolar)/1000  # pesos/MWh -> dolar del 2018/kWh 
+
+set xdata time
+set timefmt "%Y-%m-%d"
+set format x "%b"
+set ytics format "%.2f"
+
+set xrange ['2023-01-01':'2023-12-31']
+set ylabel 'Marginal prices [\$/kWh]'
+set grid
+
+plot './data/preciosBCSday.csv' using 1:(p2d($3)) with lines ls 2 title 'BCS',\
+     './data/preciosBCAday.csv' using 1:(p2d($3)) with lines ls 3 title 'BCA',\
+     './data/preciosSINday.csv' using 1:(p2d($3)) with lines ls 7 title 'SIN'
+#+end_src
+
+#+RESULTS:
+[[file:./fig/plotSca3.png]]
+
+** Boxes
+
+#+begin_src gnuplot :file "./fig/boxes.png" :results file graphics :exports both
+  reset
+  load "rdylbu.pal"
+  set datafile separator ','
+
+  set style fill solid 0.6
+
+  set xtics ("Jan" 0, "Feb" 1, "Mar" 2, "Apr" 3, "May" 4, "Jun" 5, "Jul" 6, "Aug" 7, "Sep" 8, "Oct" 9, "Nov" 10, "Dec" 11)
+
+  set ylabel 'DNI kWh/m$^2$/day'
+  set yrange [1:10]
+  set xrange [0.5:12.5]
+
+  file="./data/DNIsam.csv"
+
+  plot file using ($2/3.6) with histogram ls 2 title ''
+#+end_src
+
+#+RESULTS:
+[[file:./fig/boxes.png]]
+
+
+#+begin_src gnuplot :file "./fig/boxes1a.png" :results file graphics :exports both
+  reset
+  load 'dark2.pal'
+  set datafile separator ','
+
+  #set boxwidth 0.9 relative
+  set style data histogram
+  set style fill solid 0.3
+
+  set xtics ("Jan" 1, "Feb" 2, "Mar" 3, "Apr" 4, "May" 5, "Jun" 6, "Jul" 7, "Aug" 8, "Sep" 9, "Oct" 10, "Nov" 11, "Dec" 12) #rotate by 45 offset -1.5, -1.2
+
+  set ylabel 'DNI kWh/m$^2$/day'
+  set yrange [0:10]
+  set xrange [0:13]
+  set grid
+
+  plot './data/DNIsam.csv' using ($2/3.6) ls 1 title 'BCS',\
+       './data/DNIsamHermosillo.csv' using ($2/3.6) ls 2 title 'Hermosillo',
+
+#+end_src
+
+#+RESULTS:
+[[file:./fig/boxes1a.png]]
+
+
+Si tienes una serie de datos que quieres mostrar en un histograma
+
+
+#+begin_src gnuplot :file "./fig/boxes1.png" :results file graphics :exports both
+reset
+load 'spectral.pal'
+
+file="./data/combinacionl.dat"
+
+# Each bar is half the (visual) width of its x-range.
+set boxwidth 0.02 absolute
+set style fill solid 1.0 border -1
+
+bin_width = 0.02;
+bin_number(x) = floor(x/bin_width)
+rounded(x) = bin_width * ( bin_number(x)+0.5 )
+
+set xlabel '$\gamma_e$ [mrad]'
+set ylabel "Frequency"
+
+plot file using (rounded($26)):(N) smooth frequency with boxes ls 1 title ""
+#+end_src
+
+#+RESULTS:
+[[file:./fig/boxes1.png]]
+
+
+#+begin_src gnuplot :file "./fig/boxes2.png" :results file graphics :exports both
+  reset
+  load 'spectral.pal'
+
+  file="./data/combinacionl.dat"
+  
+  stats file using 26 name "X" nooutput
+  N=1.0/X_records
+  ## X_records es el n'umero de puntos 
+  titulo = sprintf("N = %d", X_records)
+
+  # Each bar is half the (visual) width of its x-range.
+  set boxwidth 0.02 absolute
+  set style fill solid 1.0 border -1
+  #set style fill solid 1.0 noborder
+
+  bin_width = 0.02;
+  bin_number(x) = floor(x/bin_width)
+  rounded(x) = bin_width * ( bin_number(x) + 0.5 )
+
+  set xlabel '$\gamma_e$ [mrad]'
+  set ylabel "Frequency"
+
+  plot file using (rounded($26)):N smooth frequency with boxes ls 1 t titulo
+#+end_src
+
+#+RESULTS:
+[[file:./fig/boxes2.png]]
+
+
+
+** yerrorbars
+
+3 columnas: x y ydelta
+4 columnas: x y ydelta xdelta # boxwidth !=-2
+4 columnas: x y ylow yhigh    # boxwidth ==-2
+5 columnas: x y ylow yhigh xdelta
+
+El siguiente  conjunto de datos es la posición del sol comparado con el error.
+
+#+begin_src gnuplot :file "./fig/boxerrorbars.png" :results file graphics :exports both
+  reset
+  load "set2.pal"
+
+  file="./data/step2112.dat"
+
+  set xlabel '$\gamma_s$'
+  set ylabel '$\alpha$'
+
+  set yrange [4.5:4.8]
+  set xrange [-62.55:-62.45]
+
+  set xtics 0.02
+
+  d(x1,y1,x2,y2)= sqrt( (x2-x1)**2 + (y2-y1)**2 )
+
+  plot file using 2:1:(d($1,$2,$3,$4)) with yerrorbars ls 1 title ""
+#+end_src
+
+#+RESULTS:
+[[file:./fig/boxerrorbars.png]]
+
+
+** Candlesticks
+
+Se requiere un archivo previamente estructurado
+
+"Grupo" "Min"	"Q1"	"Med"	"Q3"	"Max"
+
+#+caption: Caja
+#+attr_latex: :width 400px
+#+label: fig:caja
+[[file:./fig/normal.png]]
+
+
+
+#+begin_src gnuplot :file "./fig/candlesticks.png" :results file graphics :exports both
+  reset
+  set key left
+  load 'paired.pal'
+  set boxwidth 1.5 absolute
+  set style fill solid 0.5
+
+  set title ""
+  set xlabel "Número de facetas"
+  set ylabel "$\\sigma_x$ [cm]"
+  unset grid
+
+  # # Data columns : X Min 1stQuartile Median 3rdQuartile Max
+  set xrange [0:35]
+  set yrange [0:170]
+
+  file="./data/AHallBoxX.dat"
+  
+  plot file using 1:3:2:6:5 with candlesticks ls 1 title "$x_a$" whiskerbars
+       
+#+end_src
+
+#+RESULTS:
+[[file:./fig/candlesticks.png]]
+
+Nos interesa indicar únicamente las facetas de estudio. Vamos a utilizar las etiquetas de la primera columna para indicarla
+
+#+begin_src gnuplot :file "./fig/candlesticks2.png" :results file graphics :exports both
+  reset
+  set key left
+  load 'paired.pal'
+  set boxwidth 1.5 absolute
+  set style fill solid 0.5
+
+  set title ""
+  set xlabel "Número de facetas"
+  set ylabel "$\\sigma_x$ [cm]"
+  unset grid
+
+  # # Data columns : X Min 1stQuartile Median 3rdQuartile Max
+  set xrange [0:35]
+  set yrange [0:170]
+
+  file="./data/AHallBoxX.dat"
+
+  plot file using 1:3:2:6:5 with candlesticks ls 1 title "$x_a$" whiskerbars,\
+       file using 1:4:4:4:4 with candlesticks ls 2,\
+       file using 1:3:xticlabels(1) linetype -2 notitle
+       
+#+end_src
+
+#+RESULTS:
+[[file:./fig/candlesticks2.png]]
+
+
+
+#+begin_src gnuplot :file "./fig/candlesticks3.png" :results file graphics :exports both
+  reset
+  set key autotitle columnhead
+  load 'set2.pal'
+  set key autotitle left
+  set boxwidth 0.3 absolute
+  set style fill solid 0.5
+
+  #set xtics rotate by 25 offset -2.0,-0.7
+
+  set title ""
+  set xlabel ""
+  set ylabel "$\\sigma_x$ [cm]"
+  unset grid
+
+  # # Data columns : X Min 1stQuartile Median 3rdQuartile Max
+  set xrange [0:35]
+  set yrange [0:320]
+
+  file1="./data/AHallBoxX.dat"
+  file2="./data/BHallBoxX.dat"
+  file3="./data/CHallBoxX.dat"
+
+  plot file1 using 1:3:xticlabels(1) linetype -3 notitle,\
+       file1 using ($1-0.6):3:2:6:5 with candlesticks ls 5 title "$x_a$" whiskerbars,\
+       file1 using ($1-0.6):4:4:4:4 with candlesticks ls 5 title "",\
+       file2 using 1:3:2:6:5 with candlesticks ls 6 title "$x_b$" whiskerbars,\
+       file2 using 1:4:4:4:4 with candlesticks ls 6 title "",\
+       file3 using ($1+0.6):3:2:6:5 with candlesticks ls 7 title "$x_c$" whiskerbars,\
+       file3 using ($1+0.6):4:4:4:4 with candlesticks ls 7 title ""
+#+end_src
+
+#+RESULTS:
+[[file:./fig/candlesticks3.png]]
+
+
+** Boxplot
+
+Dato univariable
+
+plot data using (start_x):(y-value):(boxwidth):(category) with boxplo
+
+#+begin_src gnuplot :file "./fig/boxeplot.png" :results file graphics :exports both
+  reset
+  load 'spectral.pal'
+  file="./data/combinacionl.dat"
+  unset key
+
+  set xtics nomirror
+  set ytics nomirror
+  set style fill solid 0.3
+  set border 2                      ## Solo deja el borde de la izquierda
+
+  set style boxplot nooutliers
+
+  plot file using (1.0):26:xticlabel('A') with boxplot ls 1
+#+end_src
+
+#+RESULTS:
+[[file:./fig/boxeplot.png]]
+
+
+#+begin_src gnuplot :file "./fig/boxeplot2.png" :results file graphics :exports both
+  reset
+  load 'spectral.pal'
+  file="./data/combinacionl.dat"
+
+  unset key
+  set border 2
+  set xtics nomirror
+  set ytics nomirror
+  set style fill solid 0.3
+  set style boxplot nooutliers
+
+  plot file using (1.0):26:(0):2 with boxplot ls 1
+#+end_src
+
+#+RESULTS:
+[[file:./fig/boxeplot2.png]]
+
+
+
+
+** Matrices
+
+#+begin_src gnuplot :file "./fig/matrices.png" :results file graphics :exports both
+reset
+load 'rdylbu.pal'
+set palette negative
+
+set pm3d implicit at b
+set view map
+unset surface
+
+set xlabel ""
+set ylabel "Hora del día"
+set cblabel "Potencia de Generación [MW]" rot
+
+set xrange [0:365]
+set yrange [0:23]
+set cbrange [0:50]
+set ytics 2
+unset border
+set grid
+
+set xtics ("Ene" 15, "Feb" 45, "Mar" 75, "Abr" 105, "May" 135, "Jun" 165, "Jul" 195, "Ago" 225, "Sep" 255, "Oct" 285, "Nov" 315, "Dic" 345) #rotate by 45 offset -1.5, -1.2
+
+
+splot "./data/gen.dat" matrix using 2:1:($3/1000) notitle 
+#+end_src
+
+#+RESULTS:
+[[file:./fig/matrices.png]]
+** Regresión lineal (fit)
+
+
+#+begin_src gnuplot :file "./fig/fit.png" :results file graphics :exports both
+  reset
+  f(x) = A0*exp(-x/tau)
+  fit f(x) './data/fit.dat' u 1:2 via A0, tau
+
+  set xlabel "x"
+  set ylabel "f(x)"
+
+  file="./data/fit.dat"
+  plot file with p, f(x)
+#+end_src
+
+#+RESULTS:
+[[file:./fig/fit.png]]
